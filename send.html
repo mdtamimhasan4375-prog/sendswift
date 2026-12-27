@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Send money — SendSwift</title><meta name="description" content="Send money to Bangladesh with SendSwift in four steps: amount, recipient, your details, review and pay.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body><div id="siteHeader"></div>
+<section class="page-hero"><div class="wrap"><h1>Send money home</h1><p>Four short steps. The rate is locked for 30 minutes from the moment you start, and you can cancel free any time before payout.</p></div></section>
+<section class="section tight"><div class="wrap" id="sendFlow">
+ <div class="steps">
+  <div class="step-chip active">1 · Amount</div><div class="step-chip">2 · Recipient</div>
+  <div class="step-chip">3 · Your details</div><div class="step-chip">4 · Review &amp; pay</div>
+ </div>
+ <div class="split" style="align-items:start">
+ <div>
+  <div class="step-panel show" data-step="1"><div class="card">
+   <h2>How much are you sending?</h2>
+   <label for="sAmount">Amount</label>
+   <div class="amount-row"><input type="number" id="sAmount" value="500" min="5" step="10"><select id="sCurrency" aria-label="Send currency"></select></div>
+   <p class="err" id="sAmountErr"></p>
+   <p class="small muted" id="sLimit"></p>
+   <label>Delivery method</label>
+   <div class="method-grid" id="methodGrid"></div>
+   <label for="sPromo">Promo code</label>
+   <div class="promo-row"><input type="text" id="sPromo" autocomplete="off"><button class="btn ghost" id="sPromoBtn" type="button">Apply</button></div>
+   <p class="small muted">Live codes: <b>SWIFT0</b> first transfer fee-free · <b>FAMILY50</b> half fee · <b>EID25</b> 25% off.</p>
+   <button class="btn block" data-next type="button" style="margin-top:14px">Continue to recipient →</button>
+  </div></div>
+
+  <div class="step-panel" data-step="2"><div class="card">
+   <h2>Who is receiving?</h2>
+   <div class="form-grid">
+    <div class="full"><label for="rName">Recipient full name (as on ID)</label><input id="rName" autocomplete="off"><p class="err" id="rNameErr"></p></div>
+    <div><label for="rPhone">Recipient mobile (Bangladesh)</label><input id="rPhone" inputmode="tel" autocomplete="off"><p class="err" id="rPhoneErr"></p></div>
+    <div><label for="rCity">City / district</label><select id="rCity"><option value="">Choose city…</option><option>Dhaka</option><option>Chattogram</option><option>Sylhet</option><option>Khulna</option><option>Rajshahi</option><option>Barishal</option><option>Rangpur</option><option>Cumilla</option><option>Narail</option><option>Kishoreganj</option><option>Cox's Bazar</option><option>Mymensingh</option><option>Jashore</option><option>Bogura</option><option>Dinajpur</option></select></div>
+   </div>
+   <div id="fieldBank"><div class="form-grid">
+    <div><label for="rBankName">Bank</label><select id="rBankName"><option value="">Choose bank…</option><option>Dutch-Bangla Bank</option><option>BRAC Bank</option><option>City Bank</option><option>Eastern Bank</option><option>Pubali Bank</option><option>Islami Bank Bangladesh</option><option>Sonali Bank</option><option>IFIC Bank</option><option>United Commercial Bank</option><option>Mutual Trust Bank</option></select></div>
+    <div><label for="rAccount">Account number</label><input id="rAccount" inputmode="numeric" autocomplete="off"></div>
+   </div><p class="err" id="rBankErr"></p></div>
+   <div id="fieldWallet"><label for="rWallet">Mobile wallet number</label><input id="rWallet" inputmode="tel" autocomplete="off"><p class="err" id="rWalletErr"></p>
+    <p class="small muted">The wallet must be registered to the recipient's own NID for amounts over ৳25,000.</p></div>
+   <div id="fieldPickup"><p class="notice">💵 Ready for collection in minutes. Your recipient needs <b>photo ID</b> and the <b>reference number</b> we give you. <a href="locations.html">See payout points</a> in their city.</p><p class="err" id="rPickupErr"></p></div>
+   <div id="fieldHome"><label for="rAddress">Full home address</label><textarea id="rAddress" style="min-height:80px"></textarea><p class="err" id="rHomeErr"></p>
+    <p class="small muted">Our courier calls the recipient before arriving and checks photo ID at the door.</p></div>
+   <label class="checkline"><input type="checkbox" id="saveRecipient" checked><span>Save this recipient to my address book for faster sends</span></label>
+   <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn ghost" data-back type="button">← Back</button><button class="btn" data-next type="button">Continue →</button></div>
+  </div></div>
+
+  <div class="step-panel" data-step="3"><div class="card">
+   <h2>Your details</h2>
+   <div class="form-grid">
+    <div><label for="senderName">Your full name</label><input id="senderName" autocomplete="name"><p class="err" id="senderNameErr"></p></div>
+    <div><label for="senderEmail">Email for receipt</label><input id="senderEmail" type="email" autocomplete="email"><p class="err" id="senderEmailErr"></p></div>
+    <div><label for="senderCountry">Sending from</label><select id="senderCountry"><option value="">Choose country…</option><option>United States</option><option>United Kingdom</option><option>Germany</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Qatar</option><option>Kuwait</option><option>Malaysia</option><option>Singapore</option><option>Australia</option><option>Canada</option><option>Japan</option></select><p class="err" id="senderCountryErr"></p></div>
+    <div><label for="purpose">Purpose of transfer</label><select id="purpose"><option value="">Choose purpose…</option>
+     <option>Family maintenance</option><option>Education fees</option><option>Medical expenses</option>
+     <option>House construction / land</option><option>Business payment</option><option>Gift / Eid</option><option>Loan repayment</option></select><p class="err" id="purposeErr"></p></div>
+   </div>
+   <p class="small muted">Regulators require us to ask the purpose. It never changes your rate or fee.</p>
+   <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn ghost" data-back type="button">← Back</button><button class="btn" data-next type="button">Review transfer →</button></div>
+  </div></div>
+
+  <div class="step-panel" data-step="4"><div class="card">
+   <h2>Review &amp; pay</h2>
+   <div class="quote-lines" id="reviewBox"></div>
+   <label>How would you like to pay?</label>
+   <div class="method-grid">
+    <button type="button" class="method-opt sel" data-pay="card"><b>💳 Debit / credit card</b><span>Instant — transfer starts immediately</span></button>
+    <button type="button" class="method-opt" data-pay="bank"><b>🏛️ Bank transfer</b><span>No card needed — starts when funds arrive</span></button>
+   </div>
+   <div id="cardFields"><div class="form-grid">
+    <div class="full"><label for="cardNum">Card number</label><input id="cardNum" inputmode="numeric" autocomplete="cc-number"></div>
+    <div><label for="cardExp">Expiry (MM/YY)</label><input id="cardExp" autocomplete="cc-exp"></div>
+    <div><label for="cardCvc">Security code</label><input id="cardCvc" inputmode="numeric" autocomplete="cc-csc"></div>
+   </div><p class="err" id="cardErr"></p>
+   <p class="small muted">🔒 Card details are checked in your browser and never stored by SendSwift.</p></div>
+   <div id="bankFields" style="display:none">
+    <div class="notice">Send the total to <b>SendSwift Client Account</b>, sort code <b>04-06-75</b>, account <b>48291036</b>, using your email address as the payment reference. We start your transfer the moment it arrives — usually within the hour.</div>
+    <label class="checkline"><input type="checkbox" id="bankAgree"><span>I have sent the bank transfer with my email as reference</span></label>
+    <p class="err" id="bankErr"></p>
+   </div>
+   <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn ghost" data-back type="button">← Back</button><button class="btn" id="payBtn" type="button">Pay &amp; send ⚡</button></div>
+  </div></div>
+
+  <div class="step-panel" data-step="5"><div class="card center" id="successBox"></div></div>
+ </div>
+ <aside class="calc" style="position:sticky;top:96px">
+  <h3>Your quote</h3>
+  <div class="receive-box"><span>Family receives</span><b id="sReceive">—</b><span id="sRate">—</span></div>
+  <div class="quote-lines">
+   <div><span>Fee</span><b id="sFee">—</b></div>
+   <div><span>Total to pay</span><b id="sTotal">—</b></div>
+   <div><span>Delivery</span><b id="sSpeed">—</b></div>
+  </div>
+  <div class="save-note" id="sSave"></div>
+  <img src="images/cash-envelope.jpg" alt="Banknotes ready to send home" style="border-radius:16px;height:170px;width:100%;object-fit:cover;margin-top:16px">
+  <p class="small muted">Rate locked for 30 minutes. Cancel free from your dashboard any time before payout, with a full refund.</p>
+ </aside>
+ </div>
+</div></section>
+<div id="siteFooter"></div><script src="app.js"></script></body></html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your dashboard — SendSwift</title><meta name="description" content="Your SendSwift dashboard: transfers, recipients, SwiftPoints and rate alerts.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body><div id="siteHeader"></div>
+<section class="page-hero"><div class="wrap">
+ <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
+  <div><h1 style="margin-bottom:4px">Assalamu alaikum, <span id="dashName">friend</span> 👋</h1>
+  <p style="margin:0">Your transfers, family address book, SwiftPoints and rate alerts — all in one place.</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="send.html">Send money ⚡</a>
+  <button class="btn light" id="logoutBtn" type="button">Log out</button></div>
+ </div></div></section>
+<section class="section tight"><div class="wrap" id="dashboardRoot">
+ <div class="kpi-grid">
+  <div class="kpi"><b id="kpiTransfers">0</b><span>Transfers sent</span></div>
+  <div class="kpi"><b id="kpiSent">৳0</b><span>Total received by family</span></div>
+  <div class="kpi"><b id="kpiPoints">0</b><span>SwiftPoints</span></div>
+  <div class="kpi"><b id="kpiTier">Bronze</b><span>Membership tier</span></div>
+ </div>
+ <div class="tabs">
+  <button class="tab active" data-tab="overview" type="button">Overview</button>
+  <button class="tab" data-tab="transfers" type="button">Transfer history</button>
+  <button class="tab" data-tab="recipients" type="button">Address book</button>
+ </div>
+ <div class="tab-panel show" id="panel-overview">
+  <div class="grid g2">
+   <div class="card"><h3>⭐ SwiftPoints</h3><div id="tierBox"></div>
+    <p class="small muted">Bronze → Silver at 500 · Gold at 1,500 (fee-free Fridays) · Platinum at 4,000.</p></div>
+   <div class="card"><h3>🔔 Rate alerts</h3><div id="alertsList"></div></div>
+  </div>
+  <div class="grid g3" style="margin-top:20px">
+   <article class="card"><img class="cover" src="images/dubai.jpg" alt="Dubai skyline at night"><h3>UAE corridor</h3><p class="muted">1 AED = ৳32.64 today, delivered in about 5 minutes.</p><a href="rates.html">All rates →</a></article>
+   <article class="card"><img class="cover" src="images/hero-family.jpg" alt="Family walking together"><h3>Family Fridays</h3><p class="muted">Code FAMILY50 halves your fee every Friday — and any day you use it here.</p><a href="send.html">Send with FAMILY50 →</a></article>
+   <article class="card"><img class="cover" src="images/airport-sunset.jpg" alt="Aeroplane at sunset"><h3>Track live</h3><p class="muted">Stage-by-stage tracking for every transfer, right up to Delivered.</p><a href="track.html">Track a transfer →</a></article>
+  </div>
+ </div>
+ <div class="tab-panel" id="panel-transfers"><div class="card"><h3>Transfer history</h3><div id="transfersList"></div></div></div>
+ <div class="tab-panel" id="panel-recipients">
+  <div class="card" style="margin-bottom:20px"><h3 id="recipFormTitle">Add a recipient</h3>
+   <form id="recipForm"><input type="hidden" id="recipId">
+    <div class="form-grid">
+     <div><label for="recipName">Full name (as on ID)</label><input id="recipName" autocomplete="off"></div>
+     <div><label for="recipPhone">Mobile (Bangladesh)</label><input id="recipPhone" inputmode="tel" autocomplete="off"></div>
+     <div><label for="recipCity">City / district</label><select id="recipCity"><option value="">Choose city…</option><option>Dhaka</option><option>Chattogram</option><option>Sylhet</option><option>Khulna</option><option>Rajshahi</option><option>Barishal</option><option>Rangpur</option><option>Cumilla</option><option>Narail</option><option>Kishoreganj</option><option>Cox's Bazar</option><option>Mymensingh</option><option>Jashore</option><option>Bogura</option><option>Dinajpur</option></select></div>
+     <div><label for="recipMethod">Usual delivery method</label><select id="recipMethod"><option value="bank">🏦 Bank deposit</option><option value="wallet">📱 Mobile wallet</option><option value="cash">💵 Cash pickup</option><option value="home">🏠 Home delivery</option></select></div>
+    </div>
+    <button class="btn" type="submit" style="margin-top:16px">Save recipient</button>
+   </form></div>
+  <div id="recipientsList"></div>
+ </div>
+</div></section>
+<div id="siteFooter"></div><script src="app.js"></script></body></html>
